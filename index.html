@@ -1,141 +1,288 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bùi Đình Lộc - Academic Profile</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Baskervville:ital,wght@0,400..700;1,400..700&family=Comfortaa:wght@300..700&family=Cormorant+Garamond:ital,wght@0,300..700;1,300..700&family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme">
-        <span id="theme-icon">🌙</span>
-    </button>
-
-    <div class="general">
-        <div class="info">
-            <h1>Bùi Đình Lộc • TgX.2</h1>
-            <h2>Freshman Student</h2>
-            <h2>Computer Science - University of Information Technology (VNU-HCM)</h2>
-            <p>Interested in</p>
-            <div class="block">
-                <p>Computer Science</p>
-                <p>Mathematics</p>
-                <p>Quantum Physics</p>
-                <p>Quantum Computing</p>
+    <div class="app-shell">
+        <aside class="navbar">
+            <a class="brand" href="#general" aria-label="Bùi Đình Lộc - về đầu trang">
+                <span class="brand-mark">L</span>
+                <span class="brand-name identity-name">Bùi Đình Lộc</span>
+            </a>
+            <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-expanded="true">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+                <span class="visually-hidden">Toggle navigation</span>
+            </button>
+            <p class="nav-label">Explore</p>
+            <nav id="main-navigation" aria-label="Main navigation">
+                <a class="nav-link" href="#general">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-17a.5.5 0 0 1-.5-.5z"/><path d="M9 21v-7h6v7"/></svg>
+                    <span>General info</span>
+                </a>
+                <a class="nav-link" href="#about">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
+                    <span>About me</span>
+                </a>
+                <a class="nav-link" href="#learning">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+                    <span>Learning</span>
+                </a>
+                <a class="nav-link" href="#projects">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+                    <span>Projects</span>
+                </a>
+                <a class="nav-link" href="#contact">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+                    <span>Contact</span>
+                </a>
+            </nav>
+            <div class="sidebar-profile">
+                <img src="media/morehandsome.png" alt="">
+                <span class="identity-name">Bùi Đình Lộc</span>
             </div>
-        </div>
-        <div class="avt">
-            <img src="media/morehandsome.png" alt="avatar">
-        </div>
+        </aside>
+
+        <main class="page-content">
+            <header class="general" id="general">
+                <button class="avt" type="button" aria-label="Double-click, pause, then double-click to toggle the secret portrait" aria-pressed="false">
+                    <img src="media/morehandsome.png" alt="Portrait of Bùi Đình Lộc">
+                </button>
+                <div class="info">
+                    <p class="eyebrow">General info</p>
+                    <div class="name-row">
+                        <h1 id="profile-name">Bùi Đình Lộc</h1>
+                        <span class="profile-tag">TgX.2</span>
+                    </div>
+                    <h2>Freshman Student</h2>
+                    <p class="education">Computer Science · University of Information Technology (VNU-HCM)</p>
+                    <p class="interest-label">Interested in</p>
+                    <div class="block">
+                        <span>Computer Science</span>
+                        <span>Pure Mathematics</span>
+                        <span>Quantum Physics</span>
+                        <span>Quantum Computing</span>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+                <section class="aboutme content-section" id="about">
+                    <div class="section-heading">
+                        <p class="eyebrow">A little about me</p>
+                        <h2>About Me</h2>
+                    </div>
+                    <p>I am a first-year Computer Science student at the <b>University of Information Technology, VNU-HCM</b>.</p>
+                    <p>I am currently exploring mathematics, physics, and computer science.</p>
+                    <p>My long-term academic interests include:</p>
+                    <ul>
+                        <li>Theoretical Computer Science</li>
+                        <li>Pure Mathematics</li>
+                        <li>Quantum Physics</li>
+                        <li>Quantum Computing</li>
+                    </ul>
+                    <p class="note">Since I am currently a first-year student, these ambitious goals may evolve over time, but they reflect my genuine passion and current research direction.</p>
+                </section>
+
+                <section class="currentlearning content-section" id="learning">
+                    <div class="section-heading">
+                        <p class="eyebrow">What I am exploring</p>
+                        <h2>Past and Current Learning</h2>
+                    </div>
+                    <div class="learning-grid">
+                        <div class="learning-card">
+                            <h3>Mathematics</h3>
+                            <ul>
+                                <li>Linear Algebra</li>
+                                <li>Multivariable Calculus</li>
+                                <li>Real Analysis</li>
+                                <li>Metric Spaces</li>
+                            </ul>
+                        </div>
+                        <div class="learning-card">
+                            <h3>Quantum Physics</h3>
+                            <ul>
+                                <li>Introductory Quantum Mechanics (High School Level)</li>
+                            </ul>
+                        </div>
+                        <div class="learning-card learning-card-wide">
+                            <h3>Computer Science</h3>
+                            <p><i>Having a background in Specialized Informatics, I have explored a wide range of algorithms. Topics I found particularly fascinating and gave presentations on include:</i></p>
+                            <ul>
+                                <li>Simulated Annealing</li>
+                                <li>Convex Hull Trick</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="project content-section" id="projects">
+                    <div class="section-heading">
+                        <p class="eyebrow">Selected work</p>
+                        <h2>Projects</h2>
+                    </div>
+                    <article class="project-card">
+                        <h3>Mathematical Notes</h3>
+                        <p class="project-subtitle"><i>(Inspired by Paul's Online Math Notes)</i></p>
+                        <p>A personal collection of mathematics notes written in a lecture-note style.</p>
+                        <p>I originally intended to study topics like real analysis and metric spaces to prepare for student mathematics olympiads; however, due to some personal changes, I have had to put this on hold for a while.</p>
+                        <p>Topics currently included:</p>
+                        <ul>
+                            <li>Multivariable Calculus</li>
+                            <li>Linear Algebra</li>
+                            <li>Real Analysis <i>(It is not yet finished; I hope it will be completed in the near future.)</i></li>
+                            <li>Metric Spaces <i>(same as above)</i></li>
+                        </ul>
+                        <a href="https://tgx-2.github.io/note" target="_blank" rel="noopener noreferrer" class="btn-link">View my notes <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="project-card">
+                        <h3>Quantum Computation &amp; Quantum Information</h3>
+                        <p class="project-subtitle"><i>(Inspired by my Mathematical Notes project)</i></p>
+                        <a href="https://tgx-2.github.io/quantumcomputation" target="_blank" rel="noopener noreferrer" class="btn-link">View my notes <span aria-hidden="true">↗</span></a>
+                    </article>
+                    <article class="project-card">
+                        <h3>Competitive Programming</h3>
+                        <p><i>A collection of my solutions and team implementations for various programming competitions.</i></p>
+                        <p>Currently includes:</p>
+                        <ul>
+                            <li><a href="https://github.com/TgX-2/ICPC_National_2025" target="_blank" rel="noopener noreferrer">ICPC National 2025</a></li>
+                            <li><a href="https://github.com/TgX-2/Solutions-HSGTPHCM" target="_blank" rel="noopener noreferrer">Ho Chi Minh City Competition for Gifted Students</a></li>
+                            <li><a href="https://github.com/TgX-2/Solutions-VOI" target="_blank" rel="noopener noreferrer">Vietnam Olympiad in Informatics (VOI)</a></li>
+                            <li><a href="https://github.com/TgX-2/Solutions-Olympic-30-4" target="_blank" rel="noopener noreferrer">Traditional Olympic 30/4</a></li>
+                        </ul>
+                    </article>
+                </section>
+
+                <section class="seccontact content-section" id="contact">
+                    <div class="section-heading">
+                        <p class="eyebrow">Say hello</p>
+                        <h2>Contact</h2>
+                    </div>
+                    <div class="link">
+                        <ul>
+                            <li><a href="https://facebook.com/dangthi.ghkii" target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a></li>
+                            <li><a href="https://github.com/TgX-2" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a></li>
+                        </ul>
+                    </div>
+                </section>
+                <footer class="page-footer">Made with curiosity by <span class="identity-name">Bùi Đình Lộc</span></footer>
+            </div>
+        </main>
     </div>
-
-    <div class="aboutme">
-        <h1>About Me</h1>
-        <p>I am a first-year Computer Science student at the <b>University of Information Technology, VNU-HCM</b>.</p>
-        <p>I am currently exploring mathematics, physics, and computer science.</p>
-        <p>My long-term academic interests include:</p>
-        <ul>
-            <li>Theoretical Computer Science</li>
-            <li>Quantum Computing & Quantum Information</li>
-            <li>Pure Mathematics</li>
-        </ul>
-        <p>Since I am currently a first-year student, these ambitious goals may evolve over time, 
-            but they reflect my genuine passion and current research direction.</p>
-        </div>
-        
-        <div class="currentlearning">
-            <h1>Past and Current Learning</h1>
-            
-            <h2>Mathematics</h2>
-            <ul>
-                <li>Calculus</li>
-                <li>Linear Algebra</li>
-                <li>Multivariable Calculus</li>
-                <li>Real Analysis</li>
-                <li>Metric Spaces</li>
-                <li>Feynman's technique (because I love calculus and Feynman)</li>
-            </ul>
-            
-            <h2>Physics</h2>
-            <ul>
-                <li>Introductory Quantum Mechanics (High School Level)</li>
-            </ul>
-            
-            <h2>Computer Science</h2>
-            <p><i>Having a background in Specialized Informatics, I have explored a wide range of algorithms. Topics I found particularly fascinating and gave presentations on include:</i></p>
-            <ul>
-                <li>Simulated Annealing</li>
-                <li>Convex Hull Trick</li>
-            </ul>
-        </div>
-        
-        <div class="project">
-        <h1>Projects</h1>
-
-        <h2>Mathematical Notes</h2>
-        <p><i>(Inspired by Paul's Online Math Notes)</i></p>
-        <p>A personal collection of mathematics notes written in a lecture-note style.</p>
-        <p>Topics currently included:</p>
-        <ul>
-            <li>Multivariable Calculus</li>
-            <li>Linear Algebra</li>
-            <li>Real Analysis</li>
-            <li>Metric Spaces</li>
-        </ul>
-
-        <a href="https://tgx-2.github.io/note" target="_blank" class="btn-link">View my notes</a>
-
-        <h2>Competitive Programming</h2>
-        <p><i>A collection of my solutions and team implementations for various programming competitions.</i></p>
-        <p>Currently includes:</p>
-        <ul>
-            <li><a href="https://github.com/TgX-2/ICPC_National_2025" target="_blank">ICPC National 2025</a></li>
-            <li><a href="https://github.com/TgX-2/Solutions-HSGTPHCM" target="_blank">Ho Chi Minh City Competition for Gifted Students</a></li>
-            <li><a href="https://github.com/TgX-2/Solutions-VOI" target="_blank">Vietnam Olympiad in Informatics (VOI)</a></li>
-            <li><a href="https://github.com/TgX-2/Solutions-Olympic-30-4" target="_blank">Traditional Olympic 30/4</a></li>
-        </ul>
-    </div>
-
-    <div class="seccontact">
-        <h1>Contact</h1>
-        <div class="link">
-            <ul>
-                <li><a href="https://facebook.com/dangthi.ghkii" target="_blank">Facebook</a></li>
-                <li><a href="https://github.com/TgX-2" target="_blank">GitHub</a></li>
-            </ul>
-        </div>
-        <div class="contact"></div>
-    </div>
-
     <script>
-        
-        const toggleBtn = document.getElementById('theme-toggle');
-        const themeIcon = document.getElementById('theme-icon');
-        const currentTheme = localStorage.getItem('theme') || 'light';
+        const navToggle = document.querySelector(".nav-toggle");
+        const mainNavigation = document.querySelector("#main-navigation");
+        const portrait = document.querySelector(".avt");
+        const portraitImage = portrait.querySelector("img");
+        const originalPortrait = portraitImage.src;
+        const appShell = document.querySelector(".app-shell");
+        const profileName = document.querySelector("#profile-name");
+        const identityNames = document.querySelectorAll(".identity-name");
+        const brand = document.querySelector(".brand");
+        let portraitClickCount = 0;
+        let pairTimeout;
+        let silenceTimeout;
+        let isSequenceArmed = false;
+        let isSequenceReady = false;
+        let showingSecretPortrait = false;
 
-        document.documentElement.setAttribute('data-theme', currentTheme);
-        themeIcon.textContent = currentTheme === 'dark' ? '☀️' : '🌙';
-
-        toggleBtn.addEventListener('click', () => {
-            let theme = document.documentElement.getAttribute('data-theme');
-            let newTheme = theme === 'dark' ? 'light' : 'dark';
-            
-            document.documentElement.setAttribute('data-theme', newTheme);
-            localStorage.setItem('theme', newTheme);
-            themeIcon.textContent = newTheme === 'dark' ? '☀️' : '🌙';
+        navToggle.addEventListener("click", () => {
+            const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
+            navToggle.setAttribute("aria-expanded", String(!isExpanded));
+            mainNavigation.hidden = isExpanded;
         });
 
-        document.addEventListener('contextmenu', e => e.preventDefault());
-        document.addEventListener('keydown', e => {
-            if (
-                e.key === 'F12' ||
-                (e.ctrlKey && e.shiftKey && (e.key === 'I' || e.key === 'C')) ||
-                (e.ctrlKey && e.key === 'u')
-            ) {
-                e.preventDefault();
+        mainNavigation.addEventListener("click", (event) => {
+            if (event.target.closest("a") && window.matchMedia("(max-width: 680px)").matches) {
+                navToggle.setAttribute("aria-expanded", "false");
+                mainNavigation.hidden = true;
+            }
+        });
+
+        window.addEventListener("resize", () => {
+            if (window.matchMedia("(min-width: 681px)").matches) {
+                navToggle.setAttribute("aria-expanded", "true");
+                mainNavigation.hidden = false;
+            }
+        });
+
+        portrait.addEventListener("click", () => {
+            if (isSequenceArmed) {
+                window.clearTimeout(silenceTimeout);
+                isSequenceArmed = false;
+                portraitClickCount = 1;
+                pairTimeout = window.setTimeout(() => {
+                    portraitClickCount = 0;
+                }, 600);
+                return;
+            }
+
+            portraitClickCount += 1;
+            window.clearTimeout(pairTimeout);
+
+            if (portraitClickCount < 2) {
+                pairTimeout = window.setTimeout(() => {
+                    portraitClickCount = 0;
+                }, 600);
+                return;
+            }
+
+            portraitClickCount = 0;
+
+            if (!isSequenceReady) {
+                isSequenceArmed = true;
+                silenceTimeout = window.setTimeout(() => {
+                    isSequenceArmed = false;
+                    isSequenceReady = true;
+                }, 1500);
+                return;
+            }
+
+            isSequenceReady = false;
+            showingSecretPortrait = !showingSecretPortrait;
+            appShell.classList.toggle("is-secret", showingSecretPortrait);
+            portrait.classList.add("is-transitioning");
+            profileName.classList.add("is-transitioning");
+
+            window.setTimeout(() => {
+                const name = showingSecretPortrait ? "Try Ga Xe" : "Bùi Đình Lộc";
+                portraitImage.src = showingSecretPortrait ? "media/secret.jpg" : originalPortrait;
+                portraitImage.alt = `Portrait of ${name}`;
+                profileName.textContent = name;
+                identityNames.forEach((identity) => {
+                    identity.textContent = name;
+                });
+                brand.setAttribute("aria-label", `${name} - về đầu trang`);
+                document.title = `${name} - Academic Profile`;
+                portrait.setAttribute("aria-pressed", String(showingSecretPortrait));
+
+                window.requestAnimationFrame(() => {
+                    portrait.classList.remove("is-transitioning");
+                    profileName.classList.remove("is-transitioning");
+                });
+            }, 180);
+        });
+
+        portraitImage.addEventListener("error", () => {
+            if (showingSecretPortrait) {
+                showingSecretPortrait = false;
+                appShell.classList.remove("is-secret");
+                portraitImage.src = originalPortrait;
+                profileName.textContent = "Bùi Đình Lộc";
+                portraitImage.alt = "Portrait of Bùi Đình Lộc";
+                identityNames.forEach((identity) => {
+                    identity.textContent = "Bùi Đình Lộc";
+                });
+                document.title = "Bùi Đình Lộc - Academic Profile";
+                brand.setAttribute("aria-label", "Bùi Đình Lộc - về đầu trang");
+                portrait.setAttribute("aria-pressed", "false");
+                window.alert("Ảnh bí mật chưa có trong bản này. Ảnh chỉ được giữ trên máy của bạn.");
             }
         });
     </script>
