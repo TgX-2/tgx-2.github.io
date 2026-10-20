@@ -12,16 +12,18 @@
 <body>
     <div class="app-shell">
         <aside class="navbar">
-            <a class="brand" href="#general" aria-label="Bùi Đình Lộc - về đầu trang">
-                <span class="brand-mark">L</span>
-                <span class="brand-name identity-name">Bùi Đình Lộc</span>
-            </a>
-            <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-expanded="true">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-                <span class="visually-hidden">Toggle navigation</span>
-            </button>
-            <p class="nav-label">Explore</p>
-            <nav id="main-navigation" aria-label="Main navigation">
+            <div class="navbar-header">
+                <a class="brand" href="#general" aria-label="Bùi Đình Lộc - về đầu trang">
+                    <span class="brand-mark">L</span>
+                    <span class="brand-name identity-name">Bùi Đình Lộc</span>
+                </a>
+                <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-expanded="true" aria-label="Collapse navigation">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18 15 12 9 6"/></svg>
+                    <span class="visually-hidden">Toggle navigation</span>
+                </button>
+            </div>
+            <p class="nav-label">Table of content</p>
+            <nav id="main-navigation" aria-label="Table of content">
                 <a class="nav-link" href="#general">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-17a.5.5 0 0 1-.5-.5z"/><path d="M9 21v-7h6v7"/></svg>
                     <span>General info</span>
@@ -44,26 +46,26 @@
                 </a>
             </nav>
             <div class="sidebar-profile">
-                <img src="media/morehandsome.png" alt="">
+                <img id="sidebar-avatar" src="media/morehandsome.png" alt="">
                 <span class="identity-name">Bùi Đình Lộc</span>
             </div>
         </aside>
 
         <main class="page-content">
             <header class="general" id="general">
-                <button class="avt" type="button" aria-label="Double-click, pause, then double-click to toggle the secret portrait" aria-pressed="false">
+                <button class="avt" type="button" aria-label="Switch to Try Ga Xe profile" aria-pressed="false">
                     <img src="media/morehandsome.png" alt="Portrait of Bùi Đình Lộc">
                 </button>
                 <div class="info">
-                    <p class="eyebrow">General info</p>
+                    <p class="eyebrow" id="profile-eyebrow">General info</p>
                     <div class="name-row">
                         <h1 id="profile-name">Bùi Đình Lộc</h1>
-                        <span class="profile-tag">TgX.2</span>
+                        <span class="profile-tag public-only">TgX.2</span>
                     </div>
-                    <h2>Freshman Student</h2>
-                    <p class="education">Computer Science · University of Information Technology (VNU-HCM)</p>
-                    <p class="interest-label">Interested in</p>
-                    <div class="block">
+                    <h2 class="public-only">Freshman Student</h2>
+                    <p class="education public-only">Computer Science · University of Information Technology (VNU-HCM)</p>
+                    <p class="interest-label public-only">Interested in</p>
+                    <div class="block public-only">
                         <span>Computer Science</span>
                         <span>Pure Mathematics</span>
                         <span>Quantum Physics</span>
@@ -72,7 +74,72 @@
                 </div>
             </header>
 
-            <div class="content-area">
+            <div class="content-area secret-content" id="secret-content">
+                <section class="content-section" id="secret-education">
+                    <div class="section-heading">
+                        <h2>Education</h2>
+                    </div>
+                    <div class="learning-grid">
+                        <article class="learning-card">
+                            <h3>University of Information Technology, VNU-HCM (UIT)</h3>
+                            <p class="project-subtitle"><i>2026 – Present</i></p>
+                            <p><i>B.S. in Computer Science</i></p>
+                            <ul>
+                                <li>Class: KHMT2026.2</li>
+                                <li>Student ID: 26521108</li>
+                            </ul>
+                        </article>
+                        <article class="learning-card">
+                            <h3>Hung Vuong High School for the Gifted</h3>
+                            <p class="project-subtitle"><i>2023 – 2026</i></p>
+                            <p><i>Specialized Informatics Class</i></p>
+                            <ul>
+                                <li>Class: 12Ti - K28</li>
+                            </ul>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="content-section" id="secret-awards">
+                    <div class="section-heading">
+                        <h2>Honors &amp; Awards</h2>
+                    </div>
+                    <ul>
+                        <li><b>Second Prize</b> – Southern Region Youth Informatics Competition <i>2025</i></li>
+                        <li><b>Silver Medal</b> – HSGS Olympiad <i>2025</i></li>
+                        <li><b>Third Prize</b> – Ho Chi Minh City Gifted Selection Exams <i>2026</i></li>
+                        <li><b>Third Prize</b> – Binh Duong Provincial Gifted Selection Exams <i>2023</i></li>
+                        <li><b>Third Prize</b> – Southern Region Youth Informatics Competition <i>2023, 2024</i></li>
+                        <li><b>Honorable Mention</b> – Binh Duong Provincial Gifted Selection Exams <i>2024, 2025</i></li>
+                    </ul>
+                </section>
+
+                <section class="content-section" id="secret-skills">
+                    <div class="section-heading">
+                        <h2>Technical Skills</h2>
+                    </div>
+                    <div class="learning-grid">
+                        <article class="learning-card">
+                            <h3>Programming Languages</h3>
+                            <p>C++, Python, HTML, CSS</p>
+                        </article>
+                        <article class="learning-card">
+                            <h3>Mathematics &amp; Theory</h3>
+                            <p>Linear Algebra, Real Analysis / Calculus, Discrete Math, Graph Theory, Advanced Data Structures &amp; Algorithms (Segment Tree, Sparse Table, etc.)</p>
+                        </article>
+                        <article class="learning-card">
+                            <h3>Developer Tools</h3>
+                            <p>Git / GitHub, LaTeX, Quarto, Matplotlib</p>
+                        </article>
+                        <article class="learning-card">
+                            <h3>Languages</h3>
+                            <p>English (Professional reading comprehension for research papers &amp; technical docs), Japanese (Self-studying)</p>
+                        </article>
+                    </div>
+                </section>
+            </div>
+
+            <div class="content-area public-content">
                 <section class="aboutme content-section" id="about">
                     <div class="section-heading">
                         <p class="eyebrow">A little about me</p>
@@ -178,29 +245,109 @@
     <script>
         const navToggle = document.querySelector(".nav-toggle");
         const mainNavigation = document.querySelector("#main-navigation");
+        const appShell = document.querySelector(".app-shell");
         const portrait = document.querySelector(".avt");
         const portraitImage = portrait.querySelector("img");
-        const originalPortrait = portraitImage.src;
-        const appShell = document.querySelector(".app-shell");
+        const sidebarAvatar = document.querySelector("#sidebar-avatar");
         const profileName = document.querySelector("#profile-name");
-        const identityNames = document.querySelectorAll(".identity-name");
+        const profileEyebrow = document.querySelector("#profile-eyebrow");
         const brand = document.querySelector(".brand");
-        let portraitClickCount = 0;
-        let pairTimeout;
-        let silenceTimeout;
-        let isSequenceArmed = false;
-        let isSequenceReady = false;
-        let showingSecretPortrait = false;
+        const brandMark = document.querySelector(".brand-mark");
+        const navLinks = [...mainNavigation.querySelectorAll(".nav-link")];
+        const publicNavigationIcons = navLinks.map((link) => link.querySelector("svg").innerHTML);
+        const publicNavigation = [
+            { label: "General info", href: "#general" },
+            { label: "About me", href: "#about" },
+            { label: "Learning", href: "#learning" },
+            { label: "Projects", href: "#projects" },
+            { label: "Contact", href: "#contact" }
+        ];
+        const secretNavigation = [
+            { label: "General info", href: "#general" },
+            { label: "Education", href: "#secret-education", icon: '<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/>' },
+            { label: "Honors & Awards", href: "#secret-awards", icon: '<path d="m12 3 2.6 5.3 5.9.9-4.3 4.2 1 5.9-5.2-2.8-5.2 2.8 1-5.9-4.3-4.2 5.9-.9z"/>' },
+            { label: "Technical Skills", href: "#secret-skills", icon: '<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/>' }
+        ];
+        let showingSecretProfile = false;
+        let isSwitchingProfile = false;
+
+        function updateProfileNavigation(isSecret) {
+            const items = isSecret ? secretNavigation : publicNavigation;
+            navLinks.forEach((link, index) => {
+                const item = items[index];
+                link.hidden = !item;
+                if (item) {
+                    link.href = item.href;
+                    link.querySelector("span").textContent = item.label;
+                    link.title = item.label;
+                    if (isSecret && item.icon) {
+                        link.querySelector("svg").innerHTML = item.icon;
+                    } else if (!isSecret) {
+                        link.querySelector("svg").innerHTML = publicNavigationIcons[index];
+                    }
+                    const icon = link.querySelector("svg");
+                    icon.classList.remove("is-changing");
+                    void icon.getBoundingClientRect();
+                    icon.classList.add("is-changing");
+                }
+            });
+            mainNavigation.setAttribute("aria-label", isSecret ? "Try Ga Xe table of content" : "Table of content");
+        }
+
+        portrait.addEventListener("click", () => {
+            if (isSwitchingProfile) {
+                return;
+            }
+            isSwitchingProfile = true;
+            showingSecretProfile = !showingSecretProfile;
+            const name = showingSecretProfile ? "Try Ga Xe" : "Bùi Đình Lộc";
+            const image = showingSecretProfile ? "media/secret.jpg" : "media/morehandsome.png";
+
+            appShell.classList.toggle("is-secret", showingSecretProfile);
+            portrait.classList.add("is-transitioning");
+            profileName.classList.add("is-transitioning");
+            window.setTimeout(() => {
+                portraitImage.src = image;
+                portraitImage.alt = `Portrait of ${name}`;
+                sidebarAvatar.src = image;
+                profileName.textContent = name;
+                profileEyebrow.textContent = showingSecretProfile ? "Academic Profile" : "General info";
+                document.querySelectorAll(".identity-name").forEach((element) => {
+                    element.textContent = name;
+                });
+                brandMark.textContent = showingSecretProfile ? "T" : "L";
+                brand.setAttribute("aria-label", `${name} - về đầu trang`);
+                document.title = `${name} - Academic Profile`;
+                portrait.setAttribute("aria-label", showingSecretProfile ? "Switch to Bùi Đình Lộc profile" : "Switch to Try Ga Xe profile");
+                portrait.setAttribute("aria-pressed", String(showingSecretProfile));
+                updateProfileNavigation(showingSecretProfile);
+                window.requestAnimationFrame(() => {
+                    portrait.classList.remove("is-transitioning");
+                    profileName.classList.remove("is-transitioning");
+                    isSwitchingProfile = false;
+                });
+            }, 180);
+        });
 
         navToggle.addEventListener("click", () => {
+            if (window.matchMedia("(max-width: 680px)").matches) {
+                const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
+                navToggle.setAttribute("aria-expanded", String(!isExpanded));
+                navToggle.setAttribute("aria-label", isExpanded ? "Expand navigation" : "Collapse navigation");
+                mainNavigation.hidden = isExpanded;
+                return;
+            }
+
             const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
             navToggle.setAttribute("aria-expanded", String(!isExpanded));
-            mainNavigation.hidden = isExpanded;
+            navToggle.setAttribute("aria-label", isExpanded ? "Expand navigation" : "Collapse navigation");
+            appShell.classList.toggle("is-collapsed", isExpanded);
         });
 
         mainNavigation.addEventListener("click", (event) => {
             if (event.target.closest("a") && window.matchMedia("(max-width: 680px)").matches) {
                 navToggle.setAttribute("aria-expanded", "false");
+                navToggle.setAttribute("aria-label", "Expand navigation");
                 mainNavigation.hidden = true;
             }
         });
@@ -208,83 +355,39 @@
         window.addEventListener("resize", () => {
             if (window.matchMedia("(min-width: 681px)").matches) {
                 navToggle.setAttribute("aria-expanded", "true");
+                navToggle.setAttribute("aria-label", "Collapse navigation");
                 mainNavigation.hidden = false;
+            } else {
+                navToggle.setAttribute("aria-expanded", "true");
+                navToggle.setAttribute("aria-label", "Collapse navigation");
+                mainNavigation.hidden = false;
+                appShell.classList.remove("is-collapsed");
             }
         });
 
-        portrait.addEventListener("click", () => {
-            if (isSequenceArmed) {
-                window.clearTimeout(silenceTimeout);
-                isSequenceArmed = false;
-                portraitClickCount = 1;
-                pairTimeout = window.setTimeout(() => {
-                    portraitClickCount = 0;
-                }, 600);
+        document.addEventListener("contextmenu", (event) => event.preventDefault());
+        document.addEventListener("copy", (event) => event.preventDefault());
+        document.addEventListener("cut", (event) => event.preventDefault());
+        document.addEventListener("paste", (event) => event.preventDefault());
+        document.addEventListener("keydown", (event) => {
+            const target = event.target;
+            const isEditable = target instanceof HTMLElement
+                && (target.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(target.tagName));
+            if (isEditable) {
                 return;
             }
 
-            portraitClickCount += 1;
-            window.clearTimeout(pairTimeout);
-
-            if (portraitClickCount < 2) {
-                pairTimeout = window.setTimeout(() => {
-                    portraitClickCount = 0;
-                }, 600);
-                return;
+            const key = event.key.toLowerCase();
+            const hasModifier = event.ctrlKey || event.metaKey;
+            const opensDeveloperTools = event.key === "F12"
+                || (hasModifier && event.shiftKey && ["i", "j", "c"].includes(key));
+            const restrictedShortcut = hasModifier && ["u", "s", "c", "x", "v"].includes(key);
+            if (opensDeveloperTools || restrictedShortcut) {
+                event.preventDefault();
+                event.stopPropagation();
             }
+        }, true);
 
-            portraitClickCount = 0;
-
-            if (!isSequenceReady) {
-                isSequenceArmed = true;
-                silenceTimeout = window.setTimeout(() => {
-                    isSequenceArmed = false;
-                    isSequenceReady = true;
-                }, 1500);
-                return;
-            }
-
-            isSequenceReady = false;
-            showingSecretPortrait = !showingSecretPortrait;
-            appShell.classList.toggle("is-secret", showingSecretPortrait);
-            portrait.classList.add("is-transitioning");
-            profileName.classList.add("is-transitioning");
-
-            window.setTimeout(() => {
-                const name = showingSecretPortrait ? "Try Ga Xe" : "Bùi Đình Lộc";
-                portraitImage.src = showingSecretPortrait ? "media/secret.jpg" : originalPortrait;
-                portraitImage.alt = `Portrait of ${name}`;
-                profileName.textContent = name;
-                identityNames.forEach((identity) => {
-                    identity.textContent = name;
-                });
-                brand.setAttribute("aria-label", `${name} - về đầu trang`);
-                document.title = `${name} - Academic Profile`;
-                portrait.setAttribute("aria-pressed", String(showingSecretPortrait));
-
-                window.requestAnimationFrame(() => {
-                    portrait.classList.remove("is-transitioning");
-                    profileName.classList.remove("is-transitioning");
-                });
-            }, 180);
-        });
-
-        portraitImage.addEventListener("error", () => {
-            if (showingSecretPortrait) {
-                showingSecretPortrait = false;
-                appShell.classList.remove("is-secret");
-                portraitImage.src = originalPortrait;
-                profileName.textContent = "Bùi Đình Lộc";
-                portraitImage.alt = "Portrait of Bùi Đình Lộc";
-                identityNames.forEach((identity) => {
-                    identity.textContent = "Bùi Đình Lộc";
-                });
-                document.title = "Bùi Đình Lộc - Academic Profile";
-                brand.setAttribute("aria-label", "Bùi Đình Lộc - về đầu trang");
-                portrait.setAttribute("aria-pressed", "false");
-                window.alert("Ảnh bí mật chưa có trong bản này. Ảnh chỉ được giữ trên máy của bạn.");
-            }
-        });
     </script>
 </body>
 </html>
