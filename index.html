@@ -53,7 +53,7 @@
 
         <main class="page-content">
             <header class="general" id="general">
-                <button class="avt" type="button" aria-label="Switch to Try Ga Xe profile" aria-pressed="false">
+                <button class="avt" type="button" aria-label="Click 5 times to switch to Try Ga Xe profile" aria-pressed="false">
                     <img src="media/morehandsome.png" alt="Portrait of Bùi Đình Lộc">
                 </button>
                 <div class="info">
@@ -270,6 +270,8 @@
         ];
         let showingSecretProfile = false;
         let isSwitchingProfile = false;
+        let avatarClickCount = 0;
+        let avatarClickTimer;
 
         function updateProfileNavigation(isSecret) {
             const items = isSecret ? secretNavigation : publicNavigation;
@@ -295,38 +297,46 @@
         }
 
         portrait.addEventListener("click", () => {
-            if (isSwitchingProfile) {
-                return;
-            }
-            isSwitchingProfile = true;
-            showingSecretProfile = !showingSecretProfile;
-            const name = showingSecretProfile ? "Try Ga Xe" : "Bùi Đình Lộc";
-            const image = showingSecretProfile ? "media/secret.jpg" : "media/morehandsome.png";
+            avatarClickCount += 1;
+            window.clearTimeout(avatarClickTimer);
+            avatarClickTimer = window.setTimeout(() => {
+                const shouldSwitchProfile = avatarClickCount >= 5;
+                avatarClickCount = 0;
+                if (!shouldSwitchProfile || isSwitchingProfile) {
+                    return;
+                }
 
-            appShell.classList.toggle("is-secret", showingSecretProfile);
-            portrait.classList.add("is-transitioning");
-            profileName.classList.add("is-transitioning");
-            window.setTimeout(() => {
-                portraitImage.src = image;
-                portraitImage.alt = `Portrait of ${name}`;
-                sidebarAvatar.src = image;
-                profileName.textContent = name;
-                profileEyebrow.textContent = showingSecretProfile ? "Academic Profile" : "General info";
-                document.querySelectorAll(".identity-name").forEach((element) => {
-                    element.textContent = name;
-                });
-                brandMark.textContent = showingSecretProfile ? "T" : "L";
-                brand.setAttribute("aria-label", `${name} - về đầu trang`);
-                document.title = `${name} - Academic Profile`;
-                portrait.setAttribute("aria-label", showingSecretProfile ? "Switch to Bùi Đình Lộc profile" : "Switch to Try Ga Xe profile");
-                portrait.setAttribute("aria-pressed", String(showingSecretProfile));
-                updateProfileNavigation(showingSecretProfile);
-                window.requestAnimationFrame(() => {
-                    portrait.classList.remove("is-transitioning");
-                    profileName.classList.remove("is-transitioning");
-                    isSwitchingProfile = false;
-                });
-            }, 180);
+                isSwitchingProfile = true;
+                showingSecretProfile = !showingSecretProfile;
+                const name = showingSecretProfile ? "Try Ga Xe" : "Bùi Đình Lộc";
+                const image = showingSecretProfile ? "former/img/secret.jpg" : "media/morehandsome.png";
+                appShell.classList.toggle("is-secret", showingSecretProfile);
+                portrait.classList.add("is-transitioning");
+                profileName.classList.add("is-transitioning");
+                window.setTimeout(() => {
+                    portraitImage.src = image;
+                    portraitImage.alt = `Portrait of ${name}`;
+                    sidebarAvatar.src = image;
+                    profileName.textContent = name;
+                    profileEyebrow.textContent = showingSecretProfile ? "Academic Profile" : "General info";
+                    document.querySelectorAll(".identity-name").forEach((element) => {
+                        element.textContent = name;
+                    });
+                    brandMark.textContent = showingSecretProfile ? "T" : "L";
+                    brand.setAttribute("aria-label", `${name} - về đầu trang`);
+                    document.title = `${name} - Academic Profile`;
+                    portrait.setAttribute("aria-label", showingSecretProfile
+                        ? "Click 5 times to switch to Bùi Đình Lộc profile"
+                        : "Click 5 times to switch to Try Ga Xe profile");
+                    portrait.setAttribute("aria-pressed", String(showingSecretProfile));
+                    updateProfileNavigation(showingSecretProfile);
+                    window.requestAnimationFrame(() => {
+                        portrait.classList.remove("is-transitioning");
+                        profileName.classList.remove("is-transitioning");
+                        isSwitchingProfile = false;
+                    });
+                }, 180);
+            }, 500);
         });
 
         navToggle.addEventListener("click", () => {
