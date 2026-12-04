@@ -1,10 +1,8 @@
 :root {
   color-scheme: dark;
   --sidebar-bg: #000000;
-  --page-top: #0e2127;
+  --page-top: #000000;
   --page-bottom: #000000;
-  --general-top: #245262;
-  --general-bottom: #122a32;
   --text-primary: #ffffff;
   --text-secondary: #b3b3b3;
   --text-muted: #777777;
@@ -13,7 +11,7 @@
   --accent-border: #3b3955;
   --surface: #181818;
   --surface-hover: #242424;
-  --sidebar-width: 232px;
+  --sidebar-width: 64px;
 }
 
 * {
@@ -67,13 +65,7 @@ button:focus-visible {
 }
 
 .app-shell.is-secret {
-  --page-top: #1a171a;
-  --general-top: #433b43;
-  --general-bottom: #221e22;
-}
-
-.app-shell.is-collapsed {
-  --sidebar-width: 76px;
+  --page-top: #000000;
 }
 
 .navbar {
@@ -83,41 +75,8 @@ button:focus-visible {
   display: flex;
   width: var(--sidebar-width);
   flex-direction: column;
-  padding: 28px 18px 20px;
+  padding: 14px 6px 16px;
   background: var(--sidebar-bg);
-  transition: width 180ms ease, padding 180ms ease;
-}
-
-.navbar-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin: 0 0 42px;
-}
-
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-width: 0;
-  margin: 0 0 0 6px;
-  font-size: 15px;
-  font-weight: 800;
-  letter-spacing: -0.045em;
-}
-
-.brand-mark {
-  display: grid;
-  width: 34px;
-  height: 34px;
-  place-items: center;
-  border-radius: 50%;
-  background: var(--accent);
-  border: 1px solid var(--accent-border);
-  color: var(--text-primary);
-  font-size: 19px;
-  letter-spacing: -0.08em;
 }
 
 .nav-label,
@@ -133,77 +92,30 @@ button:focus-visible {
 
 .nav-label {
   padding: 0 10px;
+  display: none;
 }
 
 .navbar nav {
   display: grid;
-  gap: 5px;
-}
-
-.nav-toggle {
-  display: grid;
-  width: 36px;
-  height: 36px;
-  flex: 0 0 auto;
-  place-items: center;
-  padding: 0;
-  border: 1px solid #3a373a;
-  border-radius: 10px;
-  background: #181818;
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: background-color 160ms ease, transform 160ms ease;
-}
-
-.nav-toggle:hover {
-  background: #24232d;
-}
-
-.nav-toggle svg {
-  width: 20px;
-  height: 20px;
-  fill: none;
-  stroke: currentColor;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-width: 1.8;
-  transition: transform 240ms cubic-bezier(0.2, 0.75, 0.3, 1);
-}
-
-.nav-toggle[aria-expanded="false"] svg {
-  transform: rotate(180deg) scale(0.88);
-}
-
-.nav-link svg.is-changing {
-  animation: nav-icon-change 320ms cubic-bezier(0.2, 0.75, 0.3, 1);
-}
-
-@keyframes nav-icon-change {
-  0% {
-    opacity: 0.35;
-    transform: scale(0.72) rotate(-12deg);
-  }
-  65% {
-    opacity: 1;
-    transform: scale(1.12) rotate(4deg);
-  }
-  100% {
-    transform: scale(1) rotate(0);
-  }
+  gap: 8px;
 }
 
 .nav-link {
   display: flex;
-  min-height: 46px;
+  min-height: 64px;
+  flex-direction: column;
   align-items: center;
-  gap: 14px;
-  padding: 0 10px;
+  justify-content: center;
+  gap: 4px;
+  padding: 6px 2px;
   border: 1px solid transparent;
   border-radius: 10px;
   color: var(--text-secondary);
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+  text-align: center;
   transition: color 160ms ease, background-color 160ms ease;
 }
 
@@ -212,8 +124,8 @@ button:focus-visible {
 }
 
 .nav-link svg {
-  width: 21px;
-  height: 21px;
+  width: 20px;
+  height: 20px;
   flex: 0 0 auto;
   fill: none;
   stroke: currentColor;
@@ -239,6 +151,7 @@ button:focus-visible {
   color: var(--text-secondary);
   font-size: 12px;
   font-weight: 600;
+  display: none;
 }
 
 .sidebar-profile img {
@@ -252,58 +165,53 @@ button:focus-visible {
   min-height: 100vh;
   margin-left: var(--sidebar-width);
   background: linear-gradient(180deg, var(--page-top) 0%, var(--page-bottom) 100%);
-  transition: margin-left 180ms ease;
-}
-
-.app-shell.is-collapsed .navbar {
-  padding-right: 10px;
-  padding-left: 10px;
-}
-
-.app-shell.is-collapsed .navbar-header {
-  flex-direction: column;
-  margin-bottom: 30px;
-}
-
-.app-shell.is-collapsed .brand {
-  margin-left: 0;
-}
-
-.app-shell.is-collapsed .brand-name,
-.app-shell.is-collapsed .nav-label,
-.app-shell.is-collapsed .nav-link span,
-.app-shell.is-collapsed .sidebar-profile > span {
-  display: none;
-}
-
-.app-shell.is-collapsed .navbar nav {
-  width: 100%;
-}
-
-.app-shell.is-collapsed .nav-link {
-  justify-content: center;
-  padding: 0;
-}
-
-.app-shell.is-collapsed .sidebar-profile {
-  justify-content: center;
-  padding-right: 0;
-  padding-left: 0;
 }
 
 .general {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   display: flex;
-  min-height: 360px;
+  min-height: 320px;
   align-items: flex-end;
-  gap: clamp(28px, 4vw, 58px);
-  padding: 54px clamp(32px, 5vw, 76px) 42px;
-  background: linear-gradient(180deg, var(--general-top) 0%, var(--general-bottom) 100%);
+  gap: 24px;
+  padding: 56px clamp(28px, 5vw, 64px) 30px;
+  background: #000;
   scroll-margin-top: 0;
 }
 
+.general::after {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(180deg, rgb(0 0 0 / 20%) 0%, rgb(0 0 0 / 35%) 48%, #000 100%);
+  content: "";
+  pointer-events: none;
+}
+
+.profile-cover {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 43%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.profile-cover.is-visible {
+  opacity: 1;
+}
+
 .avt {
+  position: relative;
+  z-index: 2;
   display: block;
   flex: 0 0 auto;
+  perspective: 900px;
   padding: 0;
   border: 0;
   border-radius: 50%;
@@ -313,30 +221,48 @@ button:focus-visible {
 
 .avt img {
   display: block;
-  width: clamp(160px, 19vw, 248px);
+  width: clamp(156px, 18vw, 198px);
   aspect-ratio: 1;
   border: 2px solid rgb(255 255 255 / 16%);
   border-radius: 50%;
   object-fit: cover;
   box-shadow: 0 12px 35px rgb(0 0 0 / 32%);
-  transition: opacity 180ms ease, transform 360ms cubic-bezier(0.2, 0.75, 0.3, 1);
+  backface-visibility: hidden;
+  transition: transform 280ms cubic-bezier(0.45, 0, 0.55, 1), opacity 280ms ease;
 }
 
-.avt.is-transitioning img {
-  opacity: 0;
-  transform: rotateY(80deg) scale(0.94);
+.avt.is-flipping img {
+  opacity: 0.2;
+  transform: rotateY(90deg);
 }
 
 .info {
+  position: relative;
+  z-index: 2;
   min-width: 0;
-  padding-bottom: 2px;
+  padding-bottom: 4px;
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.info.is-switching {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.info.is-switching {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.general .education,
+.general .interest-label,
+.general .block {
+  display: none;
 }
 
 .info .eyebrow {
-  margin-bottom: 7px;
-  color: #e1dce1;
-  letter-spacing: 0;
-  text-transform: none;
+  display: none;
 }
 
 .name-row {
@@ -348,16 +274,10 @@ button:focus-visible {
 
 .info h1 {
   margin: 0;
-  font-size: clamp(48px, 7.4vw, 96px);
+  font-size: clamp(30px, 4vw, 42px);
   font-weight: 800;
-  letter-spacing: -0.085em;
+  letter-spacing: -0.055em;
   line-height: 0.98;
-  transition: opacity 180ms ease, transform 180ms ease;
-}
-
-.info h1.is-transitioning {
-  opacity: 0;
-  transform: translateY(8px);
 }
 
 .profile-tag {
@@ -373,7 +293,7 @@ button:focus-visible {
 }
 
 .info h2 {
-  margin: 15px 0 4px;
+  margin: 7px 0 2px;
   color: #f3f0f3;
   font-size: 15px;
   font-weight: 700;
@@ -386,14 +306,14 @@ button:focus-visible {
 }
 
 .education {
-  margin: 0 0 18px;
+  margin: 0 0 8px;
   color: #d1cbd1;
   font-size: 13px;
   letter-spacing: -0.025em;
 }
 
 .interest-label {
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   color: #c9c3c9;
   font-size: 11px;
   font-weight: 700;
@@ -408,7 +328,7 @@ button:focus-visible {
 }
 
 .block span {
-  padding: 5px 10px;
+  padding: 4px 9px;
   border: 1px solid rgb(255 255 255 / 15%);
   border-radius: 999px;
   background: rgb(0 0 0 / 18%);
@@ -631,17 +551,9 @@ button:focus-visible {
 }
 
 @media (max-width: 900px) {
-  :root {
-    --sidebar-width: 200px;
-  }
-
   .general {
-    min-height: 320px;
-    gap: 28px;
-  }
-
-  .avt img {
-    width: clamp(140px, 22vw, 190px);
+    min-height: 300px;
+    gap: 24px;
   }
 
   .education {
@@ -651,106 +563,30 @@ button:focus-visible {
 
 @media (max-width: 680px) {
   html {
-    scroll-padding-top: 76px;
-  }
-
-  .navbar {
-    position: sticky;
-    inset: 0 0 auto;
-    display: grid;
-    grid-template-columns: 1fr auto;
-    width: 100%;
-    height: auto;
-    padding: 10px 14px;
-  }
-
-  .navbar-header {
-    display: contents;
-  }
-
-  .nav-label,
-  .sidebar-profile {
-    display: none;
-  }
-
-  .brand {
-    margin: 0;
-  }
-
-  .nav-toggle {
-    width: 42px;
-    height: 42px;
-  }
-
-  .navbar nav {
-    grid-column: 1 / -1;
-    display: flex;
-    gap: 5px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  .navbar nav[hidden] {
-    display: none;
-  }
-
-  .navbar nav::-webkit-scrollbar {
-    display: none;
-  }
-
-  .nav-link {
-    min-height: 42px;
-    flex: 0 0 auto;
-    gap: 8px;
-    padding: 0 10px;
-    font-size: 12px;
-  }
-
-  .nav-link svg {
-    width: 18px;
-    height: 18px;
+    scroll-padding-top: 24px;
   }
 
   .page-content {
-    min-height: calc(100vh - 62px);
-    margin-left: 0;
-  }
-
-  .app-shell.is-collapsed {
-    --sidebar-width: 0px;
-  }
-
-  .app-shell.is-collapsed .navbar {
-    padding-right: 14px;
-    padding-left: 14px;
-  }
-
-  .app-shell.is-collapsed .navbar-header {
-    flex-direction: row;
-    margin-bottom: 0;
-  }
-
-  .app-shell.is-collapsed .brand {
-    margin: 0;
+    min-height: 100vh;
+    margin-left: 64px;
   }
 
   .general {
-    min-height: 300px;
-    align-items: center;
-    gap: 22px;
-    padding: 32px 24px;
-  }
-
-  .avt img {
-    width: clamp(110px, 26vw, 160px);
+    min-height: 245px;
+    gap: 16px;
+    padding: 54px 18px 20px;
   }
 
   .info h1 {
-    font-size: clamp(38px, 8vw, 58px);
+    font-size: clamp(24px, 6.5vw, 34px);
   }
 
   .info h2 {
     font-size: 13px;
+  }
+
+  .avt img {
+    width: clamp(132px, 36vw, 180px);
   }
 
   .education {
@@ -765,19 +601,27 @@ button:focus-visible {
 
 @media (max-width: 480px) {
   .general {
-    min-height: 0;
-    align-items: flex-start;
-    flex-direction: column-reverse;
-    gap: 20px;
-    padding: 28px 20px 30px;
+    min-height: 220px;
+    align-items: flex-end;
+    gap: 12px;
+    padding: 48px 12px 18px;
   }
 
   .avt img {
-    width: 112px;
+    width: 126px;
   }
 
   .info h1 {
-    font-size: clamp(42px, 12vw, 56px);
+    font-size: clamp(20px, 6.6vw, 27px);
+  }
+
+  .profile-tag {
+    padding: 2px 7px;
+    font-size: 9px;
+  }
+
+  .education {
+    font-size: 11px;
   }
 
   .content-area {

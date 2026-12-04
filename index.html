@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bùi Đình Lộc - Academic Profile</title>
+    <link rel="icon" type="image/x-icon" href="former/img/site-favicon.ico">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -12,37 +13,26 @@
 <body>
     <div class="app-shell">
         <aside class="navbar">
-            <div class="navbar-header">
-                <a class="brand" href="#general" aria-label="Bùi Đình Lộc - về đầu trang">
-                    <span class="brand-mark">L</span>
-                    <span class="brand-name identity-name">Bùi Đình Lộc</span>
-                </a>
-                <button class="nav-toggle" type="button" aria-controls="main-navigation" aria-expanded="true" aria-label="Collapse navigation">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18 15 12 9 6"/></svg>
-                    <span class="visually-hidden">Toggle navigation</span>
-                </button>
-            </div>
-            <p class="nav-label">Table of content</p>
             <nav id="main-navigation" aria-label="Table of content">
                 <a class="nav-link" href="#general">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.8 12 3l9 7.8v9.7a.5.5 0 0 1-.5.5h-17a.5.5 0 0 1-.5-.5z"/><path d="M9 21v-7h6v7"/></svg>
-                    <span>General info</span>
+                    <span class="visually-hidden">General info</span>
                 </a>
                 <a class="nav-link" href="#about">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></svg>
-                    <span>About me</span>
+                    <span class="visually-hidden">About me</span>
                 </a>
                 <a class="nav-link" href="#learning">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
-                    <span>Learning</span>
+                    <span class="visually-hidden">Learning</span>
                 </a>
                 <a class="nav-link" href="#projects">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-                    <span>Projects</span>
+                    <span class="visually-hidden">Projects</span>
                 </a>
                 <a class="nav-link" href="#contact">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
-                    <span>Contact</span>
+                    <span class="visually-hidden">Contact</span>
                 </a>
             </nav>
             <div class="sidebar-profile">
@@ -53,7 +43,9 @@
 
         <main class="page-content">
             <header class="general" id="general">
-                <button class="avt" type="button" aria-label="Click 5 times to switch to Try Ga Xe profile" aria-pressed="false">
+                <img class="profile-cover is-visible" id="profile-cover-current" src="media/bg.png" alt="" aria-hidden="true">
+                <img class="profile-cover" id="profile-cover-next" alt="" aria-hidden="true">
+                <button class="avt" type="button" aria-label="you will never know my dark side" aria-pressed="false">
                     <img src="media/morehandsome.png" alt="Portrait of Bùi Đình Lộc">
                 </button>
                 <div class="info">
@@ -149,12 +141,16 @@
                     <p>I am currently exploring mathematics, physics, and computer science.</p>
                     <p>My long-term academic interests include:</p>
                     <ul>
-                        <li>Theoretical Computer Science</li>
                         <li>Pure Mathematics</li>
                         <li>Quantum Physics</li>
                         <li>Quantum Computing</li>
                     </ul>
-                    <p class="note">Since I am currently a first-year student, these ambitious goals may evolve over time, but they reflect my genuine passion and current research direction.</p>
+                    <p>especially</p>
+                    <ul>
+                        <li>AdS/CFT</li>
+                        <li>Hamiltonian Simulation</li>
+                    </ul>
+                    <!-- <p class="note">Since I am currently a first-year student, these ambitious goals may evolve over time, but they reflect my genuine passion and current research direction.</p> -->
                 </section>
 
                 <section class="currentlearning content-section" id="learning">
@@ -224,6 +220,13 @@
                             <li><a href="https://github.com/TgX-2/Solutions-Olympic-30-4" target="_blank" rel="noopener noreferrer">Traditional Olympic 30/4</a></li>
                         </ul>
                     </article>
+
+                    <article class="project-card">
+                        <h3>AdS/CFT</h3>
+                        <p><i>Vietnamese translation of AdS-CFT duality by Jie Ren.</i></p>
+                        <a href="https://tgx-2.github.io/AdS-CFT" target="_blank" rel="noopener noreferrer" class="btn-link">View my notes <span aria-hidden="true">↗</span></a>
+                        
+                    </article>
                 </section>
 
                 <section class="seccontact content-section" id="contact">
@@ -243,7 +246,6 @@
         </main>
     </div>
     <script>
-        const navToggle = document.querySelector(".nav-toggle");
         const mainNavigation = document.querySelector("#main-navigation");
         const appShell = document.querySelector(".app-shell");
         const portrait = document.querySelector(".avt");
@@ -251,9 +253,10 @@
         const sidebarAvatar = document.querySelector("#sidebar-avatar");
         const profileName = document.querySelector("#profile-name");
         const profileEyebrow = document.querySelector("#profile-eyebrow");
-        const brand = document.querySelector(".brand");
-        const brandMark = document.querySelector(".brand-mark");
+        const profileInfo = document.querySelector(".info");
         const navLinks = [...mainNavigation.querySelectorAll(".nav-link")];
+        let currentCover = document.querySelector("#profile-cover-current");
+        let nextCover = document.querySelector("#profile-cover-next");
         const publicNavigationIcons = navLinks.map((link) => link.querySelector("svg").innerHTML);
         const publicNavigation = [
             { label: "General info", href: "#general" },
@@ -272,6 +275,9 @@
         let isSwitchingProfile = false;
         let avatarClickCount = 0;
         let avatarClickTimer;
+        const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        const flipDuration = reduceMotion ? 0 : 280;
+        const coverFadeDuration = reduceMotion ? 0 : 700;
 
         function updateProfileNavigation(isSecret) {
             const items = isSecret ? secretNavigation : publicNavigation;
@@ -281,16 +287,11 @@
                 if (item) {
                     link.href = item.href;
                     link.querySelector("span").textContent = item.label;
-                    link.title = item.label;
                     if (isSecret && item.icon) {
                         link.querySelector("svg").innerHTML = item.icon;
                     } else if (!isSecret) {
                         link.querySelector("svg").innerHTML = publicNavigationIcons[index];
                     }
-                    const icon = link.querySelector("svg");
-                    icon.classList.remove("is-changing");
-                    void icon.getBoundingClientRect();
-                    icon.classList.add("is-changing");
                 }
             });
             mainNavigation.setAttribute("aria-label", isSecret ? "Try Ga Xe table of content" : "Table of content");
@@ -307,72 +308,95 @@
                 }
 
                 isSwitchingProfile = true;
-                showingSecretProfile = !showingSecretProfile;
-                const name = showingSecretProfile ? "Try Ga Xe" : "Bùi Đình Lộc";
-                const image = showingSecretProfile ? "former/img/secret.jpg" : "media/morehandsome.png";
-                appShell.classList.toggle("is-secret", showingSecretProfile);
-                portrait.classList.add("is-transitioning");
-                profileName.classList.add("is-transitioning");
+                const nextIsSecret = !showingSecretProfile;
+                const name = nextIsSecret ? "Try Ga Xe" : "Bùi Đình Lộc";
+                const image = nextIsSecret ? "former/img/secret.jpg" : "media/morehandsome.png";
+                const cover = nextIsSecret ? "former/img/bg.png" : "media/bg.png";
+                let coverLoaded = false;
+                let coverFailed = false;
+                let profileUpdated = false;
+                let coverTransitionStarted = false;
+
+                const completeSwitch = () => {
+                    if (!coverLoaded || !profileUpdated || coverTransitionStarted) {
+                        return;
+                    }
+
+                    coverTransitionStarted = true;
+                    if (coverFailed) {
+                        window.setTimeout(() => {
+                            isSwitchingProfile = false;
+                        }, flipDuration);
+                        return;
+                    }
+
+                    nextCover.classList.add("is-visible");
+                    currentCover.classList.remove("is-visible");
+                    window.setTimeout(() => {
+                        [currentCover, nextCover] = [nextCover, currentCover];
+                        nextCover.classList.remove("is-visible");
+                        isSwitchingProfile = false;
+                    }, coverFadeDuration);
+                };
+
+                const handleCoverLoad = () => {
+                    if (coverLoaded) {
+                        return;
+                    }
+                    coverLoaded = true;
+                    completeSwitch();
+                };
+
+                const handleCoverError = () => {
+                    if (coverLoaded) {
+                        return;
+                    }
+                    coverLoaded = true;
+                    coverFailed = true;
+                    console.error(new Error(`Unable to load profile cover: ${cover}`));
+                    completeSwitch();
+                };
+
+                if (nextCover.getAttribute("src") === cover && nextCover.complete && nextCover.naturalWidth > 0) {
+                    coverLoaded = true;
+                } else {
+                    nextCover.addEventListener("load", handleCoverLoad, { once: true });
+                    nextCover.addEventListener("error", handleCoverError, { once: true });
+                    nextCover.src = cover;
+                    if (nextCover.complete) {
+                        if (nextCover.naturalWidth > 0) {
+                            handleCoverLoad();
+                        } else {
+                            handleCoverError();
+                        }
+                    }
+                }
+
+                portrait.classList.add("is-flipping");
+                profileInfo.classList.add("is-switching");
                 window.setTimeout(() => {
+                    showingSecretProfile = nextIsSecret;
                     portraitImage.src = image;
                     portraitImage.alt = `Portrait of ${name}`;
+                    portrait.classList.remove("is-flipping");
                     sidebarAvatar.src = image;
                     profileName.textContent = name;
                     profileEyebrow.textContent = showingSecretProfile ? "Academic Profile" : "General info";
+                    appShell.classList.toggle("is-secret", showingSecretProfile);
                     document.querySelectorAll(".identity-name").forEach((element) => {
                         element.textContent = name;
                     });
-                    brandMark.textContent = showingSecretProfile ? "T" : "L";
-                    brand.setAttribute("aria-label", `${name} - về đầu trang`);
                     document.title = `${name} - Academic Profile`;
                     portrait.setAttribute("aria-label", showingSecretProfile
                         ? "Click 5 times to switch to Bùi Đình Lộc profile"
                         : "Click 5 times to switch to Try Ga Xe profile");
                     portrait.setAttribute("aria-pressed", String(showingSecretProfile));
                     updateProfileNavigation(showingSecretProfile);
-                    window.requestAnimationFrame(() => {
-                        portrait.classList.remove("is-transitioning");
-                        profileName.classList.remove("is-transitioning");
-                        isSwitchingProfile = false;
-                    });
-                }, 180);
+                    profileInfo.classList.remove("is-switching");
+                    profileUpdated = true;
+                    completeSwitch();
+                }, flipDuration);
             }, 500);
-        });
-
-        navToggle.addEventListener("click", () => {
-            if (window.matchMedia("(max-width: 680px)").matches) {
-                const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
-                navToggle.setAttribute("aria-expanded", String(!isExpanded));
-                navToggle.setAttribute("aria-label", isExpanded ? "Expand navigation" : "Collapse navigation");
-                mainNavigation.hidden = isExpanded;
-                return;
-            }
-
-            const isExpanded = navToggle.getAttribute("aria-expanded") === "true";
-            navToggle.setAttribute("aria-expanded", String(!isExpanded));
-            navToggle.setAttribute("aria-label", isExpanded ? "Expand navigation" : "Collapse navigation");
-            appShell.classList.toggle("is-collapsed", isExpanded);
-        });
-
-        mainNavigation.addEventListener("click", (event) => {
-            if (event.target.closest("a") && window.matchMedia("(max-width: 680px)").matches) {
-                navToggle.setAttribute("aria-expanded", "false");
-                navToggle.setAttribute("aria-label", "Expand navigation");
-                mainNavigation.hidden = true;
-            }
-        });
-
-        window.addEventListener("resize", () => {
-            if (window.matchMedia("(min-width: 681px)").matches) {
-                navToggle.setAttribute("aria-expanded", "true");
-                navToggle.setAttribute("aria-label", "Collapse navigation");
-                mainNavigation.hidden = false;
-            } else {
-                navToggle.setAttribute("aria-expanded", "true");
-                navToggle.setAttribute("aria-label", "Collapse navigation");
-                mainNavigation.hidden = false;
-                appShell.classList.remove("is-collapsed");
-            }
         });
 
         document.addEventListener("contextmenu", (event) => event.preventDefault());
